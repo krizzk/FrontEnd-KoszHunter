@@ -2,8 +2,8 @@ import type React from "react"
 import type { Metadata } from "next"
 
 export const metadata: Metadata = {
-  title: "Login | HORIZON",
-  description: "Sistema de Gerenciamento HORIZON",
+  title: "Login | KoSzFinder",
+  description: "Platform Pencarian Kost Terpercaya",
 }
 
 type PropsLayout = {

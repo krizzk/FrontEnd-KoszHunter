@@ -1,32 +1,46 @@
 export interface IUser {
-  id : number,
-  uuid : string,
-  name : string,
-  email : string,
-  password : string,
-  profile_picture : string,
-  phone_number : number,
-  role : string,
-  createdAt : string,
-  updatedAt : string
-}
-
-
-export interface IMenu {
   id: number
   uuid: string
   name: string
-  brand: string
-  Class: string
-  price: number
-  tax: string
-  kilometer: string
-  BPKB: string
-  STNK: string
-  motorbike_picture: string
-  description: string
+  email: string
+  password: string
+  profile_picture: string
+  phone_number: number
+  role: string
   createdAt: string
   updatedAt: string
+}
+
+export interface IKos {
+  id: number
+  user_id: number
+  name: string
+  address: string
+  price_per_month: number
+  gender: string
+  createdAt: string
+  updatedAt: string
+  images: Array<{
+    id: number
+    kos_id: number
+    file: string
+    createdAt: string
+    updatedAt: string
+  }>
+  facilities: Array<{
+    id: number
+    kos_id: number
+    facility: string
+    createdAt: string
+    updatedAt: string
+  }>
+  reviews: Array<any>
+  user: {
+    id: number
+    name: string
+    email: string
+    phone: string
+  }
 }
 
 export interface ICart {
@@ -56,15 +70,26 @@ export interface IOrderList {
 export interface IOrder {
   id: number
   uuid: string
-  customer: string
-  table_number: string
+  name: string
   total_price: number
   payment_method: string
+  address: string
   status: string
-  userId: number
   createdAt: string
   updatedAt: string
+  userId: number
   orderList: IOrderList[]
+  User?: {
+    id: number
+    uuid: string
+    name: string
+    email: string
+    profile_picture: string
+    role: string
+    phone_number: string
+    createdAt: string
+    updatedAt: string
+  }
 }
 
 export interface ITableStatus {
@@ -84,7 +109,6 @@ export interface IOrderPayload {
   }[]
 }
 
-// Dashboard interfaces
 export interface FavoriteMenuResponse {
   menuId: number
   count: number
